@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('eh-theme'); } catch (e) {}
+  if (!t) { t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<title>Contact and tours | EventHall</title>
+<meta name="description" content="Book a tour of EventHall, or find our phone, email, address and parking details.">
+<link rel="canonical" href="https://www.eventhall.example/contact.html">
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1>Come and see the rooms.</h1>
+      <p class="lead">Request a tour below, or contact us directly with a question. If you already have an event date, <a href="inquiry.html">check your date</a> instead.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="container form-layout">
+
+      <form class="form" id="tour-form" data-form="tour" novalidate>
+        <p class="form-summary" role="alert"></p>
+
+        <fieldset>
+          <legend>Your tour</legend>
+          <div class="grid-fields">
+            <div class="field">
+              <label for="date">Preferred tour date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="time">Preferred time</label>
+              <input id="time" name="time" type="time" required>
+            </div>
+            <div class="field">
+              <label for="room">Room to see</label>
+              <select id="room" name="room">
+                <option value="any">All three rooms</option>
+                <option value="grand">The Grand Hall</option>
+                <option value="garden">The Garden Room</option>
+                <option value="ivory">The Ivory Suite</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="grid-fields">
+            <div class="field">
+              <label for="first">First name</label>
+              <input id="first" name="first" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="last">Last name</label>
+              <input id="last" name="last" autocomplete="family-name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="description">Anything we should know? <span class="note">(optional)</span></label>
+            <textarea id="description" name="description" maxlength="1000"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="check" for="consent">
+            <input id="consent" name="consent" type="checkbox" required data-msg="Please agree to be contacted so we can arrange your tour.">
+            <span>I agree to be contacted about this request. See our <a href="policies.html#privacy">privacy policy</a>.</span>
+          </label>
+        </div>
+
+        <div>
+          <button class="btn btn-solid" type="submit">Request a tour</button>
+          <p class="hint" style="margin-top:.8rem">A tour is confirmed only when our team replies. It does not reserve an event date.</p>
+        </div>
+      </form>
+
+      <aside class="aside" aria-labelledby="direct-h">
+        <h2 id="direct-h" style="font-size:1.6rem">Contact us directly</h2>
+        <!-- Replace the bracketed values and the example email before publishing -->
+        <p><strong>Email</strong><br><a href="mailto:hello@eventhall.example">hello@eventhall.example</a></p>
+        <p><strong>Phone</strong><br>+00 000 000 0000</p>
+        <p><strong>Address</strong><br>street no 3a, kanal road Faisalabad, Pakistan</p>
+        <p><strong>Visiting hours</strong><br>Monday-Friday 12pm-7pm</p>
+        <div class="notice" id="parking">
+          <p><strong>Parking.</strong> [Where to park, number of spaces and accessible parking]</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/images.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/form.js"></script>
+<script>
+(function () {
+  var d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  document.getElementById('date').min = d.toISOString().slice(0, 10);
+
+  // Safety net: if form.js does not handle this form, say so instead of silently reloading.
+  document.addEventListener('submit', function (e) {
+    if (e.target.id !== 'tour-form' || e.defaultPrevented) return;
+    e.preventDefault();
+    e.target.querySelector('.form-summary').textContent = 'Your request was not sent. Please email us instead.';
+  });
+})();
+</script>
+</body>
+</html>
