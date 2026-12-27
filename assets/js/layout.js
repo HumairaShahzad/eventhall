@@ -121,3 +121,11 @@
     loadPhotos();
   });
 })();
+// ChatterMate chat widget
+(function () {
+  var s = document.createElement('script');
+  s.src = 'https://chattermate.ai/widget/v1/loader.js';
+  s.setAttribute('data-agent', 'agt_2ad8affd40bcc5832713fa44');
+  s.async = true;
+  document.body.appendChild(s);
+})();
